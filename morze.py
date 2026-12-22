@@ -27,6 +27,10 @@ class Morzecode:
         return ' '.join(res)
 
     def encode_text(self, text):
+        for i in text:
+            if i.isalpha() and not i.isascii():
+                raise ValueError('Invalid language')
+
         res = []
         for word in text.split():
             res.append(self.encode_word(word))
@@ -47,12 +51,17 @@ class Morzecode:
 if __name__ == '__main__':
     text = input()
     morze = Morzecode()
-    result = morze.encode_text(text)
-
-    for i in result:
-        print(i)
 
     try:
+        result = morze.encode_text(text)
+
+        for i in result:
+            print(i)
+
         morze.save(text, result)
+
+    except ValueError as e:
+        print(e)
+
     except OSError:
         print('Ошибка записи файла')
